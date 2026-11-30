@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bootstrap 5 – From Basics to Responsive Web Design</title>
+<!-- Fonts: Inter (UI) + Fira Code (code) -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+<!-- Bootstrap 5 CSS (CDN) -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+/* ===== Page styles (guide only, NOT Bootstrap). Palette: orange, cream, beige, warm yellow, dark brown ===== */
+:root{--brown:#3D3026;--muted:#806F5D;--cream:#FFF8ED;--beige:#F3E7D3;--orange:#F28C28;--deep:#D96B16;--soft:#F9B65D;--yellow:#FFC857}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--cream);color:var(--brown);line-height:1.65}
+code,pre,textarea{font-family:'Fira Code',monospace}
+header.hero-head{background:linear-gradient(135deg,#F9B65D 0%,#F28C28 65%,#D96B16 100%);color:var(--brown);padding:56px 16px 48px;text-align:center;border-radius:0 0 28px 28px}
+header.hero-head h1{font-weight:800;font-size:clamp(1.8rem,5vw,2.8rem)}
+.wrap{max-width:900px;margin:0 auto;padding:28px 16px}
+section.guide{background:#fff;border-radius:16px;box-shadow:0 6px 24px rgba(61,48,38,.08);border-left:6px solid var(--c,#F28C28);padding:24px;margin-bottom:28px;transition:box-shadow .25s,transform .25s}
+section.guide:hover{box-shadow:0 10px 30px rgba(217,107,22,.16);transform:translateY(-2px)}
+section.guide h2{font-size:1.4rem;font-weight:800;display:flex;gap:10px;align-items:center;color:var(--brown)}
+.num{background:var(--c,#F28C28);color:var(--brown);width:34px;height:34px;border-radius:50%;display:inline-grid;place-items:center;font-size:1rem;flex:none}
+ul.cls{list-style:none;padding:0;display:grid;gap:6px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));font-size:.9rem}
+ul.cls li{background:var(--cream);border:1px solid var(--beige);border-radius:8px;padding:6px 10px}
+ul.cls code,.tag{color:#BF5A12;font-weight:500}
+pre.code-hint{background:var(--beige);color:var(--brown);border-left:4px solid var(--orange);border-radius:10px;padding:14px;font-size:.8rem;max-height:240px;overflow:auto;white-space:pre-wrap;margin:12px 0}
+.code-hint::before{content:"Code hint";display:block;color:#BF5A12;font-size:.7rem;font-weight:600;text-transform:uppercase;margin-bottom:6px}
+.demo-box{border:2px dashed var(--soft);border-radius:12px;padding:16px;background:#fff;position:relative;margin-top:8px}
+.demo-box::before{content:"Live preview";position:absolute;top:-11px;left:12px;background:#fff;padding:0 8px;font-size:.7rem;font-weight:600;color:var(--muted)}
+.tip{background:#FFF4D6;border-left:4px solid var(--yellow);padding:8px 12px;border-radius:6px;font-size:.9rem}
+.colbox{background:var(--beige);border:1px solid var(--soft);border-radius:6px;padding:8px;text-align:center;font-size:.85rem}
+.frame{height:300px;overflow-y:auto;position:relative;border:1px solid #E8D9BF;border-radius:0 0 8px 8px;padding:12px;scroll-behavior:smooth}
+/* ===== Playground: dark IDE area, warm interface around it ===== */
+#playground{background:#2B211A;color:var(--beige);border-left-color:var(--orange)}
+#playground h2{color:var(--cream)}
+.ptab{background:#3A2D23;border:1px solid #5A4636;color:var(--beige);border-radius:8px;padding:6px 12px;font-size:.85rem;transition:background .2s,color .2s}
+.ptab:hover{background:#4a392d}
+.ptab.active{background:var(--orange);border-color:var(--orange);color:var(--brown);font-weight:600}
+.instr{background:var(--cream);color:var(--brown);border-left:4px solid var(--orange);border-radius:10px;padding:12px;font-size:.88rem}
+.instr code{color:#BF5A12}
+.preset{background:var(--beige);color:#BF5A12;border:1px solid var(--soft);border-radius:6px;font-family:'Fira Code',monospace;font-size:.72rem;padding:4px 8px;transition:background .2s}
+.preset:hover{background:var(--soft);color:var(--brown)}
+.ed label{font-size:.72rem;color:var(--soft);text-transform:uppercase}
+.ed textarea{width:100%;height:230px;background:#1F1712;color:#FDEBD6;border:1px solid #5A4636;border-radius:8px;padding:10px;font-size:.78rem;resize:vertical;tab-size:2}
+.ed textarea:focus{outline:2px solid var(--orange);border-color:var(--orange)}
+iframe#preview{width:100%;height:360px;background:#fff;border:2px solid var(--soft);border-radius:8px}
+</style>
+<style id="theme">
+/* ===== Warm theme: re-colors Bootstrap's defaults with CSS variables ===== */
+:root{--bs-primary:#F28C28;--bs-primary-rgb:242,140,40;--bs-success:#D96B16;--bs-success-rgb:217,107,22;--bs-danger:#D96B16;--bs-danger-rgb:217,107,22;
+--bs-warning:#FFC857;--bs-warning-rgb:255,200,87;--bs-info:#F9B65D;--bs-info-rgb:249,182,93;--bs-dark:#3D3026;--bs-dark-rgb:61,48,38;
+--bs-secondary:#806F5D;--bs-secondary-rgb:128,111,93;--bs-light:#FFF8ED;--bs-light-rgb:255,248,237;
+--bs-body-color:#3D3026;--bs-body-color-rgb:61,48,38;--bs-border-color:#E8D9BF;--bs-code-color:#BF5A12;
+--bs-link-color:#BF5A12;--bs-link-color-rgb:191,90,18;--bs-link-hover-color:#F28C28;--bs-link-hover-color-rgb:242,140,40}
+.btn{transition:all .2s}
+.btn-primary{--bs-btn-color:#3D3026;--bs-btn-bg:#F28C28;--bs-btn-border-color:#F28C28;--bs-btn-hover-color:#fff;--bs-btn-hover-bg:#D96B16;--bs-btn-hover-border-color:#D96B16;--bs-btn-active-color:#fff;--bs-btn-active-bg:#D96B16;--bs-btn-active-border-color:#D96B16}
+.btn-warning,.btn-info{--bs-btn-color:#3D3026;--bs-btn-bg:#FFC857;--bs-btn-border-color:#FFC857;--bs-btn-hover-color:#3D3026;--bs-btn-hover-bg:#F9B65D;--bs-btn-hover-border-color:#F9B65D;--bs-btn-active-color:#3D3026;--bs-btn-active-bg:#F9B65D;--bs-btn-active-border-color:#F9B65D}
+.btn-success,.btn-danger{--bs-btn-color:#fff;--bs-btn-bg:#D96B16;--bs-btn-border-color:#D96B16;--bs-btn-hover-color:#fff;--bs-btn-hover-bg:#B85A10;--bs-btn-hover-border-color:#B85A10;--bs-btn-active-color:#fff;--bs-btn-active-bg:#B85A10;--bs-btn-active-border-color:#B85A10}
+.btn-secondary,.btn-dark{--bs-btn-color:#fff;--bs-btn-bg:#3D3026;--bs-btn-border-color:#3D3026;--bs-btn-hover-color:#fff;--bs-btn-hover-bg:#D96B16;--bs-btn-hover-border-color:#D96B16;--bs-btn-active-color:#fff;--bs-btn-active-bg:#D96B16;--bs-btn-active-border-color:#D96B16}
+.btn-outline-primary,.btn-outline-info,.btn-outline-warning,.btn-outline-success,.btn-outline-danger{--bs-btn-color:#BF5A12;--bs-btn-border-color:#F28C28;--bs-btn-hover-color:#3D3026;--bs-btn-hover-bg:#F28C28;--bs-btn-hover-border-color:#F28C28;--bs-btn-active-color:#3D3026;--bs-btn-active-bg:#F28C28;--bs-btn-active-border-color:#F28C28}
+.btn-outline-secondary,.btn-outline-dark{--bs-btn-color:#3D3026;--bs-btn-border-color:#3D3026;--bs-btn-hover-color:#fff;--bs-btn-hover-bg:#3D3026;--bs-btn-hover-border-color:#3D3026;--bs-btn-active-color:#fff;--bs-btn-active-bg:#3D3026}
+.btn-outline-light{--bs-btn-color:#F3E7D3;--bs-btn-border-color:#F3E7D3;--bs-btn-hover-color:#3D3026;--bs-btn-hover-bg:#F3E7D3;--bs-btn-hover-border-color:#F3E7D3}
+.badge.bg-primary,.badge.bg-info,.badge.bg-warning{color:#3D3026!important}
+.alert-success{--bs-alert-color:#3D3026;--bs-alert-bg:#F3E7D3;--bs-alert-border-color:#D96B16}
+.alert-warning{--bs-alert-color:#3D3026;--bs-alert-bg:#FFF1CC;--bs-alert-border-color:#FFC857}
+.card{--bs-card-border-color:#F3E7D3;--bs-card-cap-bg:#FFF8ED}
+.nav-pills{--bs-nav-pills-link-active-bg:#F28C28;--bs-nav-pills-link-active-color:#3D3026}
+.nav-tabs{--bs-nav-tabs-link-active-color:#BF5A12;--bs-nav-tabs-link-active-border-color:#E8D9BF #E8D9BF #fff;--bs-nav-tabs-border-color:#E8D9BF}
+.navbar-dark .navbar-nav .nav-link:hover{color:#F9B65D}
+.navbar-dark .navbar-nav .nav-link.active{color:#FFC857}
+.form-control:focus,.form-select:focus,.form-check-input:focus{border-color:#F28C28;box-shadow:0 0 0 .25rem rgba(242,140,40,.25)}
+.form-check-input:checked{background-color:#F28C28;border-color:#F28C28}
+</style>
+</head>
+<body>
+
+<header class="hero-head">
+  <h1>Bootstrap 5 – From Basics to Responsive Web Design</h1>
+  <p class="mb-0 opacity-75">An interactive beginner's guide: learn, see it live, then practice in the playground.</p>
+</header>
+
+<main class="wrap">
+
+<!-- ================= 1. INTRO ================= -->
+<section class="guide" id="s1" style="--c:#F28C28">
+  <h2><span class="num">1</span>Introduction to Bootstrap</h2>
+  <p><strong>Bootstrap</strong> is a free CSS + JavaScript framework full of ready-made classes and components. We use it to build good-looking, <em>responsive</em> pages fast, without writing all the CSS ourselves.</p>
+  <ul class="cls">
+    <li><code>bootstrap.min.css</code> – all the styles (goes in <code>&lt;head&gt;</code>)</li>
+    <li><code>bootstrap.bundle.min.js</code> – JavaScript + Popper (goes before <code>&lt;/body&gt;</code>); powers navbar collapse, tabs, ScrollSpy</li>
+    <li><code>class="btn btn-primary"</code> – ready-made classes: just add them to HTML</li>
+  </ul>
+  <pre class="code-hint">&lt;head&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt; &lt;!-- required for responsive --&gt;
+  &lt;link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  ...
+  &lt;script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"&gt;&lt;/script&gt;
+&lt;/body&gt;</pre>
+  <div class="demo-box"><button class="btn btn-primary">I'm styled by one class!</button> <span class="ms-2 text-secondary">No custom CSS was written.</span></div>
+  <p class="tip mt-3">🎨 In this guide Bootstrap's colors (blue, green…) are re-themed to a warm <b>orange, cream and beige</b> palette using CSS variables. Class names like <code>bg-primary</code> work exactly the same; only the color values changed.</p>
+</section>
+
+<!-- ================= 2. UTILITIES ================= -->
+<section class="guide" id="s2" style="--c:#FFC857">
+  <h2><span class="num">2</span>Bootstrap Utilities</h2>
+  <p>Utilities are tiny single-purpose classes you combine: color, text, spacing, size, display.</p>
+  <ul class="cls">
+    <li><code>bg-primary bg-dark bg-light bg-success</code> background colors</li>
+    <li><code>text-primary text-white text-secondary</code> text colors</li>
+    <li><code>text-start text-center text-end</code> alignment</li>
+    <li><code>fw-bold fw-normal fs-1 fs-5</code> weight &amp; size</li>
+    <li><code>m-3 mt-2 mb-2 ms-2 me-2</code> margin (0–5; <code>s</code>=start, <code>e</code>=end)</li>
+    <li><code>p-3 pt-2 pb-2 px-3 py-2</code> padding (<code>x</code>=left+right, <code>y</code>=top+bottom)</li>
+    <li><code>w-25 w-50 w-75 w-100</code> width %</li>
+    <li><code>d-none d-block d-flex</code> display</li>
+    <li><code>d-none d-lg-block</code> / <code>d-block d-lg-none</code> responsive display</li>
+  </ul>
+  <pre class="code-hint"></pre>
+  <div class="demo-box">
+    <div class="bg-primary text-dark p-3 mb-2 fw-bold">bg-primary text-dark p-3 fw-bold</div>
+    <div class="bg-dark text-white text-center py-2 mb-2 fs-5">bg-dark text-center fs-5</div>
+    <div class="bg-light text-secondary text-end px-3 py-2 mb-2">bg-light text-secondary text-end</div>
+    <div class="bg-success text-white ms-4 me-4 p-2 mb-2 fw-normal">bg-success ms-4 me-4 (margin each side)</div>
+    <div class="bg-light border w-25 mb-1 p-1 small">w-25</div>
+    <div class="bg-light border w-50 mb-1 p-1 small">w-50</div>
+    <div class="bg-light border w-75 mb-2 p-1 small">w-75</div>
+    <div class="d-flex gap-2"><span class="bg-info p-2">d-flex</span><span class="bg-warning p-2">children</span><span class="bg-danger text-white p-2">sit in a row</span></div>
+  </div>
+  <p class="mt-3"><strong>How responsive utilities work:</strong> add a breakpoint infix — <code>d-lg-block</code> means "apply from the <code>lg</code> breakpoint (≥992px) and up". Breakpoints: <code>sm</code> 576 · <code>md</code> 768 · <code>lg</code> 992 · <code>xl</code> 1200 · <code>xxl</code> 1400px.</p>
+  <pre class="code-hint"></pre>
+  <div class="demo-box">
+    <div class="d-none d-lg-block bg-success text-white p-2">Visible only on lg screens and up</div>
+    <div class="d-block d-lg-none bg-warning p-2">Visible only below lg (phone / tablet)</div>
+  </div>
+</section>
+
+<!-- ================= 3. COMPONENTS ================= -->
+<section class="guide" id="s3" style="--c:#F9B65D">
+  <h2><span class="num">3</span>Bootstrap Components</h2>
+  <p>Components are pre-built UI pieces. You add the base class (<code>btn</code>) plus a variant (<code>btn-success</code>).</p>
+  <ul class="cls">
+    <li><code>btn btn-primary btn-success btn-outline-primary</code></li>
+    <li><code>card card-header card-body card-title card-text card-footer</code></li>
+    <li><code>badge bg-primary bg-success</code></li>
+    <li><code>alert alert-success alert-warning</code></li>
+    <li><code>navbar navbar-expand-lg navbar-brand navbar-nav nav-link</code></li>
+    <li><code>navbar-toggler</code> + <code>collapse</code> + <code>data-bs-toggle="collapse"</code></li>
+  </ul>
+  <pre class="code-hint"></pre>
+  <div class="demo-box">
+    <div class="mb-3"><button class="btn btn-primary">Primary</button> <button class="btn btn-success">Success</button> <button class="btn btn-outline-primary">Outline</button>
+      <span class="badge bg-primary">New</span> <span class="badge bg-success">Done</span></div>
+    <div class="alert alert-success py-2">alert-success: Saved!</div>
+    <div class="alert alert-warning py-2">alert-warning: Check your input.</div>
+    <div class="card" style="max-width:300px">
+      <div class="card-header">card-header</div>
+      <div class="card-body"><h5 class="card-title">card-title</h5><p class="card-text">card-text inside card-body.</p></div>
+      <div class="card-footer text-muted">card-footer</div>
+    </div>
+  </div>
+  <p class="mt-3"><strong>Navbar:</strong> on wide screens (<code>navbar-expand-lg</code>) links show in a row. On small screens they hide inside <code>.collapse</code> and the <code>navbar-toggler</code> (☰) button toggles them — that's the <em>responsive</em> behavior. Resize your window to see it.</p>
+  <pre class="code-hint"></pre>
+  <div class="demo-box p-0">
+    <nav class="navbar navbar-expand-lg bg-dark navbar-dark px-3">
+      <a class="navbar-brand" href="#s3">MyBrand</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#demoNav"><span class="navbar-toggler-icon"></span></button>
+      <div class="collapse navbar-collapse" id="demoNav">
+        <ul class="navbar-nav"><li class="nav-item"><a class="nav-link active" href="#s3">Home</a></li><li class="nav-item"><a class="nav-link" href="#s3">Docs</a></li><li class="nav-item"><a class="nav-link" href="#s3">About</a></li></ul>
+      </div>
+    </nav>
+  </div>
+</section>
+
+<!-- ================= 4. FORMS ================= -->
+<section class="guide" id="s4" style="--c:#F28C28">
+  <h2><span class="num">4</span>Bootstrap Forms</h2>
+  <ul class="cls">
+    <li><code>form-label</code> label text</li><li><code>form-control</code> text / email inputs</li>
+    <li><code>form-select</code> dropdown</li><li><code>form-check form-check-input form-check-label</code> checkbox/radio</li>
+    <li><code>mb-3</code> space between fields</li>
+  </ul>
+  <pre class="code-hint"></pre>
+  <div class="demo-box">
+    <form onsubmit="event.preventDefault();alert('Registered! (demo)')">
+      <div class="mb-3"><label class="form-label" for="rn">Name</label><input id="rn" class="form-control" placeholder="Your name" required></div>
+      <div class="mb-3"><label class="form-label" for="re">Email</label><input id="re" type="email" class="form-control" placeholder="you@mail.com" required></div>
+      <div class="mb-3"><label class="form-label" for="rc">Course</label>
+        <select id="rc" class="form-select"><option>HTML &amp; CSS</option><option>JavaScript</option><option>Bootstrap 5</option></select></div>
+      <div class="form-check mb-3"><input class="form-check-input" type="checkbox" id="rt"><label class="form-check-label" for="rt">I agree to the terms</label></div>
+      <button class="btn btn-primary" type="submit">Register</button>
+    </form>
+  </div>
+</section>
+
+<!-- ================= 5. GRID ================= -->
+<section class="guide" id="s5" style="--c:#FFC857">
+  <h2><span class="num">5</span>Bootstrap Grid System</h2>
+  <p>Remember the chain: <code>container → row → col</code>. Every row has <strong>12 columns</strong>; <code>col-4</code> takes 4 of 12 (one third).</p>
+  <ul class="cls">
+    <li><code>container</code> fixed max-width, centered</li><li><code>container-fluid</code> always 100% wide</li>
+    <li><code>row</code> wraps columns, removes extra gaps</li><li><code>col-3 col-4 col-6 col-12</code> sizes</li>
+    <li><code>col-12 col-md-6 col-lg-4</code> 1 per row → 2 → 3</li><li><code>g-3 gx-3 gy-3</code> gutters (both / horizontal / vertical)</li>
+  </ul>
+  <pre class="code-hint"></pre>
+  <div class="demo-box">
+    <div class="row g-2 mb-3"><div class="col-3"><div class="colbox">col-3</div></div><div class="col-4"><div class="colbox">col-4</div></div><div class="col-5"><div class="colbox">col-5 (3+4+5 = 12)</div></div></div>
+    <div class="row g-3">
+      <div class="col-12 col-md-6 col-lg-4"><div class="colbox">col-12 col-md-6 col-lg-4</div></div>
+      <div class="col-12 col-md-6 col-lg-4"><div class="colbox">2nd</div></div>
+      <div class="col-12 col-md-6 col-lg-4"><div class="colbox">3rd</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 6. NAV / TABS ================= -->
+<section class="guide" id="s6" style="--c:#F9B65D">
+  <h2><span class="num">6</span>Navbar, Nav &amp; Nav Tabs <small class="badge bg-secondary fs-6">Research &amp; Discovery</small></h2>
+  <p>A <code>.nav</code> is a simple list of links. Add <code>nav-tabs</code> or <code>nav-pills</code> for style. With <code>data-bs-toggle="tab"</code> and <code>data-bs-target="#id"</code>, each link shows the matching <code>.tab-pane</code> inside <code>.tab-content</code> — no custom JS needed.</p>
+  <ul class="cls">
+    <li><code>nav nav-item nav-link</code></li><li><code>nav-tabs</code> / <code>nav-pills</code></li>
+    <li><code>tab-content tab-pane fade show active</code></li><li><code>data-bs-toggle="tab" data-bs-target="#pane"</code></li>
+  </ul>
+  <pre class="code-hint"></pre>
+  <div class="demo-box">
+    <ul class="nav nav-tabs" role="tablist">
+      <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#t1" type="button">Home</button></li>
+      <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#t2" type="button">Profile</button></li>
+      <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#t3" type="button">Contact</button></li>
+    </ul>
+    <div class="tab-content border border-top-0 p-3">
+      <div class="tab-pane fade show active" id="t1">🏠 Home content</div>
+      <div class="tab-pane fade" id="t2">👤 Profile content</div>
+      <div class="tab-pane fade" id="t3">✉️ Contact content</div>
+    </div>
+    <ul class="nav nav-pills mt-3"><li class="nav-item"><a class="nav-link active" href="#s6">Pill 1</a></li><li class="nav-item"><a class="nav-link" href="#s6">Pill 2</a></li></ul>
+  </div>
+  <p class="tip mt-3">📚 Explore more in the official docs: <a href="https://getbootstrap.com/docs/5.3/components/navs-tabs/" target="_blank" rel="noopener">Navs &amp; tabs</a> and <a href="https://getbootstrap.com/docs/5.3/components/navbar/" target="_blank" rel="noopener">Navbar</a>.</p>
+</section>
+
+<!-- ================= 7. SCROLLSPY ================= -->
+<section class="guide" id="s7" style="--c:#F28C28">
+  <h2><span class="num">7</span>ScrollSpy <small class="badge bg-secondary fs-6">Research &amp; Discovery</small></h2>
+  <p>ScrollSpy highlights the nav link of the section you're currently viewing. Each nav link's <code>href="#id"</code> must match a section's <code>id</code>.</p>
+  <ul class="cls">
+    <li><code>data-bs-spy="scroll"</code> on the scrolling element (or <code>body</code>)</li>
+    <li><code>data-bs-target="#navId"</code> which nav to update</li>
+    <li><code>data-bs-offset="20"</code> how early a section becomes "active"</li>
+    <li><code>tabindex="0"</code> lets a scrollable box work with the keyboard</li>
+    <li><code>sticky-top</code> keeps the navbar visible while scrolling</li>
+  </ul>
+  <pre class="code-hint"></pre>
+  <div class="demo-box p-0">
+    <nav id="spyNav" class="nav nav-pills bg-light p-2 sticky-top rounded-top">
+      <a class="nav-link" href="#sp1">Intro</a><a class="nav-link" href="#sp2">Usage</a><a class="nav-link" href="#sp3">Tips</a>
+    </nav>
+    <div class="frame" data-bs-spy="scroll" data-bs-target="#spyNav" data-bs-offset="20" data-bs-smooth-scroll="true" tabindex="0">
+      <h5 id="sp1">Intro</h5><p>Scroll this box. The pill above changes automatically as each section reaches the top.<br>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation.</p><p style="height:150px">Keep scrolling…</p>
+      <h5 id="sp2">Usage</h5><p>Add <code>data-bs-spy</code> and <code>data-bs-target</code>, make sure IDs match.<br>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p><p style="height:150px">More…</p>
+      <h5 id="sp3">Tips</h5><p>Use sticky-top on the navbar. Excepteur sint occaecat cupidatat non proident.</p><p style="height:220px">End of content (last link activates here).</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 8. RESPONSIVE ================= -->
+<section class="guide" id="s8" style="--c:#FFC857">
+  <h2><span class="num">8</span>Responsive Design &amp; Breakpoints</h2>
+  <p><strong>Mobile-first:</strong> a class without a breakpoint (<code>col-12</code>) applies to <em>all</em> screens. A class with a breakpoint (<code>col-md-6</code>) applies from that size <em>up</em>, overriding the smaller rule. So you design for phones first, then add changes for bigger screens.</p>
+  <p>Current breakpoint of your screen:
+    <span class="badge bg-dark d-sm-none">xs &lt;576</span><span class="badge bg-dark d-none d-sm-inline d-md-none">sm ≥576</span><span class="badge bg-dark d-none d-md-inline d-lg-none">md ≥768</span><span class="badge bg-dark d-none d-lg-inline d-xl-none">lg ≥992</span><span class="badge bg-dark d-none d-xl-inline d-xxl-none">xl ≥1200</span><span class="badge bg-dark d-none d-xxl-inline">xxl ≥1400</span></p>
+  <pre class="code-hint"></pre>
+  <div class="demo-box">
+    <div class="d-none d-lg-block bg-success text-white p-2 mb-2">d-none d-lg-block → shown on desktop</div>
+    <div class="d-block d-lg-none bg-warning p-2 mb-2">d-block d-lg-none → shown on mobile/tablet</div>
+    <div class="row g-2"><div class="col-12 col-md-6 col-lg-3"><div class="colbox">Mobile: 1/row</div></div><div class="col-12 col-md-6 col-lg-3"><div class="colbox">Tablet: 2/row</div></div><div class="col-12 col-md-6 col-lg-3"><div class="colbox">Desktop: 4/row</div></div><div class="col-12 col-md-6 col-lg-3"><div class="colbox">Resize me!</div></div></div>
+  </div>
+</section>
+
+<!-- ================= 9. ACTIVITY SOLUTIONS ================= -->
+<section class="guide" id="s9" style="--c:#F9B65D">
+  <h2><span class="num">9</span>Practical Activity Solutions</h2>
+  <h5 class="mt-3">Example 1: Responsive Profile Card</h5>
+  <pre class="code-hint"></pre>
+  <div class="demo-box">
+    <div class="card shadow border-0 mx-auto w-100" style="max-width:340px">
+      <div class="bg-primary bg-gradient rounded-top" style="height:80px"></div>
+      <div class="card-body text-center pt-0">
+        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23F28C28'/%3E%3Ccircle cx='50' cy='38' r='18' fill='%23fff'/%3E%3Cellipse cx='50' cy='90' rx='32' ry='28' fill='%23fff'/%3E%3C/svg%3E" class="rounded-circle border border-4 border-white mt-n5 mb-2" width="96" height="96" alt="Profile" style="margin-top:-48px">
+        <h5 class="card-title fw-bold mb-0">Sara Ahmed</h5>
+        <p class="text-secondary small">Frontend Developer</p>
+        <p class="card-text px-2">I build responsive websites with Bootstrap and love clean UI.</p>
+        <span class="badge bg-primary me-1">HTML</span><span class="badge bg-success me-1">CSS</span><span class="badge bg-warning text-dark">Bootstrap</span>
+        <div class="d-grid mt-3"><button class="btn btn-primary">Follow</button></div>
+      </div>
+    </div>
+  </div>
+
+  <h5 class="mt-4">Example 2: Responsive Courses Website <small class="text-secondary fs-6">(scroll inside the frame; resize the window to see 4 → 2 → 1 cards)</small></h5>
+  <div class="demo-box p-0 overflow-hidden" style="border-style:solid">
+    <!-- Navbar (outside scroll box, targets ScrollSpy) -->
+    <nav class="navbar navbar-expand-lg navbar-dark px-3" style="background:#3D3026">
+      <a class="navbar-brand fw-bold" href="#c-home">🎓 CodeNest</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#cNavC"><span class="navbar-toggler-icon"></span></button>
+      <div class="collapse navbar-collapse" id="cNavC">
+        <ul class="navbar-nav ms-auto" id="cNav">
+          <li class="nav-item"><a class="nav-link" href="#c-home">Home</a></li><li class="nav-item"><a class="nav-link" href="#c-courses">Courses</a></li>
+          <li class="nav-item"><a class="nav-link" href="#c-about">About</a></li><li class="nav-item"><a class="nav-link" href="#c-contact">Contact</a></li>
+        </ul>
+      </div>
+    </nav>
+    <div class="frame p-0" style="height:420px;border:0" data-bs-spy="scroll" data-bs-target="#cNav" data-bs-offset="20" data-bs-smooth-scroll="true" tabindex="0">
+      <div id="c-home" class="text-center py-5 px-3" style="color:#3D3026;background:linear-gradient(135deg,#FFC857,#F28C28)">
+        <h2 class="display-6 fw-bold">Learn to build the web</h2><p class="mb-3">Short, practical courses for beginners.</p><a href="#c-courses" class="btn btn-dark btn-lg">Browse courses</a>
+      </div>
+      <div id="c-courses" class="p-3 p-md-4">
+        <h3 class="fw-bold">Courses</h3>
+        <ul class="nav nav-pills mb-3" id="cTabs"></ul>
+        <div class="tab-content" id="cPanes"></div>
+      </div>
+      <div id="c-about" class="p-4 bg-light"><h3 class="fw-bold">About</h3><p>CodeNest is a friendly learning space. We teach by building real projects, step by step, so every lesson ends with something you can show.</p></div>
+      <div id="c-contact" class="p-4">
+        <h3 class="fw-bold">Contact</h3>
+        <form class="row g-3" onsubmit="event.preventDefault();alert('Thanks! (demo)')">
+          <div class="col-md-6"><label class="form-label">Name</label><input class="form-control" required></div>
+          <div class="col-md-6"><label class="form-label">Email</label><input type="email" class="form-control" required></div>
+          <div class="col-12"><label class="form-label">Course</label><select class="form-select"><option>HTML &amp; CSS</option><option>JavaScript</option><option>Bootstrap 5</option><option>UI Design</option></select></div>
+          <div class="col-12"><button class="btn btn-dark">Register</button></div>
+        </form>
+      </div>
+      <footer class="text-center text-white-50 py-3" style="background:#3D3026">© 2026 CodeNest · Built with Bootstrap 5</footer>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PLAYGROUND ================= -->
+<section class="guide" id="playground">
+  <h2><span class="num">★</span>Hands-On Playground</h2>
+  <div class="d-flex flex-wrap gap-2 mb-3" id="ptabs">
+    <button class="ptab active" data-t="0">Task 1 – Utilities</button>
+    <button class="ptab" data-t="1">Task 2 – Grid &amp; Cards</button>
+    <button class="ptab" data-t="2">Task 3 – Complete Page</button>
+  </div>
+  <div class="instr mb-3" id="instr"></div>
+  <div class="d-flex flex-wrap gap-1 mb-3" id="presets"></div>
+  <div class="row g-3 ed">
+    <div class="col-12 col-lg-6"><label for="html">HTML</label><textarea id="html" spellcheck="false" oninput="schedule()"></textarea></div>
+    <div class="col-12 col-lg-6"><label for="css">CSS / JS (plain CSS, or &lt;script&gt;…&lt;/script&gt;)</label><textarea id="css" spellcheck="false" oninput="schedule()"></textarea></div>
+  </div>
+  <div class="my-3 d-flex gap-2">
+    <button class="btn btn-outline-light btn-sm" id="reset">↺ Reset</button>
+    <button class="btn btn-info btn-sm" id="solution">💡 Solution</button>
+  </div>
+  <iframe id="preview" title="Live preview"></iframe>
+</section>
+
+</main>
+
+<!-- Bootstrap JS Bundle (navbar collapse, tabs, ScrollSpy) -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+/* ===== 1. Auto-fill each empty .code-hint from the demo box that follows it ===== */
+document.querySelectorAll('pre.code-hint').forEach(p=>{
+  if(p.textContent.trim())return;
+  const src=p.nextElementSibling; if(!src)return;
+  const lines=src.innerHTML.replace(/ (class="[^"]*)"\s*>/g,' $1">').split('\n');
+  const min=Math.min(...lines.filter(l=>l.trim()).map(l=>l.match(/^ */)[0].length));
+  p.textContent=lines.map(l=>l.slice(min)).join('\n').trim().slice(0,1400);
+});
+
+/* ===== 2. Courses website: build cards + category tabs ===== */
+const COURSES=[
+ {t:'HTML & CSS Basics',c:'web',cl:'#F28C28',e:'🌐',d:'Structure and style pages.'},
+ {t:'JavaScript Starter',c:'web',cl:'#D96B16',e:'⚡',d:'Make pages interactive.'},
+ {t:'Data with Python',c:'data',cl:'#FFC857',e:'📊',d:'Read and plot data.'},
+ {t:'UI Design 101',c:'design',cl:'#F9B65D',e:'🎨',d:'Color, type, layout.'}];
+const cats=[['all','All'],['web','Web'],['data','Data'],['design','Design']];
+const card=c=>`<div class="col-12 col-md-6 col-lg-3"><div class="card h-100 border-0 shadow-sm"><div class="text-center fs-1 py-3 text-white rounded-top" style="background:${c.cl}">${c.e}</div><div class="card-body"><h6 class="card-title fw-bold">${c.t}</h6><p class="card-text small">${c.d}</p><span class="badge bg-dark">${c.c}</span></div></div></div>`;
+document.getElementById('cTabs').innerHTML=cats.map((k,i)=>`<li class="nav-item"><button class="nav-link ${i?'':'active'}" data-bs-toggle="tab" data-bs-target="#cp-${k[0]}" type="button">${k[1]}</button></li>`).join('');
+document.getElementById('cPanes').innerHTML=cats.map((k,i)=>`<div class="tab-pane fade ${i?'':'show active'}" id="cp-${k[0]}"><div class="row g-3">${COURSES.filter(c=>k[0]=='all'||c.c==k[0]).map(card).join('')}</div></div>`).join('');
+
+/* ===== 3. Playground ===== */
+const CDN_CSS='https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css';
+const CDN_JS='https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js';
+const TASKS=[
+ {instr:'<b>Task 1 – Utilities.</b> Build a box with a colored background, white text, padding and centered text, plus two buttons separated by margin.<br>Use: <code>bg-primary</code> <code>text-dark</code> <code>p-4</code> <code>text-center</code> <code>fw-bold</code> <code>mt-3</code> <code>me-2</code> <code>btn btn-success</code> <code>btn btn-outline-primary</code>',
+  html:'<!-- TODO: add Bootstrap utility classes -->\n<div>\n  Hello Bootstrap!\n</div>\n<button>Click</button>',css:'',
+  sol:'<div class="bg-primary text-dark p-4 text-center fw-bold fs-4">\n  Hello Bootstrap!\n</div>\n<button class="btn btn-success mt-3 me-2">Save</button>\n<button class="btn btn-outline-primary mt-3">Cancel</button>',solc:''},
+ {instr:'<b>Task 2 – Grid &amp; Cards.</b> Make 6 cards: 1 per row on mobile, 2 on tablet, 3 on desktop, with gutters. Resize the preview (or window) to test.<br>Use: <code>container</code> <code>row g-4</code> <code>col-12 col-md-6 col-lg-4</code> <code>card</code> <code>card-body</code>',
+  html:'<!-- TODO: container > row > col > card -->\n<div>\n  <div>Card 1</div>\n</div>',css:'',
+  sol:'<div class="container py-4">\n  <div class="row g-4">\n'+[1,2,3,4,5,6].map(n=>`    <div class="col-12 col-md-6 col-lg-4">\n      <div class="card"><div class="card-body"><h5 class="card-title">Card ${n}</h5><p class="card-text">Responsive card.</p></div></div>\n    </div>`).join('\n')+'\n  </div>\n</div>',solc:''},
+ {instr:'<b>Task 3 – Complete page.</b> Combine a sticky navbar, hero, cards, nav tabs, a form and ScrollSpy. Enable ScrollSpy in the JS box.<br>Use: <code>navbar navbar-expand-lg sticky-top</code> <code>navbar-toggler</code> <code>nav nav-tabs</code> <code>tab-pane</code> <code>form-control</code> <code>card</code> <code>new bootstrap.ScrollSpy(...)</code>',
+  html:'<!-- TODO: navbar + sections with ids: home, tabs, contact -->\n<h1>My site</h1>',css:'<script>\n// Hint: new bootstrap.ScrollSpy(document.body, { target: "#nav" });\n<\/script>',
+  sol:`<nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top px-3">
+  <a class="navbar-brand" href="#home">MySite</a>
+  <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#m"><span class="navbar-toggler-icon"></span></button>
+  <div class="collapse navbar-collapse" id="m">
+    <div class="navbar-nav ms-auto" id="nav">
+      <a class="nav-link" href="#home">Home</a><a class="nav-link" href="#tabs">Tabs</a><a class="nav-link" href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+<section id="home" class="bg-primary text-dark text-center py-5" style="min-height:70vh">
+  <h1>Welcome</h1><p>A complete Bootstrap page.</p>
+  <div class="container"><div class="row g-3"><div class="col-12 col-md-6"><div class="card text-dark"><div class="card-body">Card A</div></div></div><div class="col-12 col-md-6"><div class="card text-dark"><div class="card-body">Card B</div></div></div></div></div>
+</section>
+<section id="tabs" class="container py-5" style="min-height:70vh">
+  <ul class="nav nav-tabs"><li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#a">One</button></li><li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#b">Two</button></li></ul>
+  <div class="tab-content p-3"><div class="tab-pane fade show active" id="a">First tab</div><div class="tab-pane fade" id="b">Second tab</div></div>
+</section>
+<section id="contact" class="container py-5" style="min-height:80vh">
+  <form><div class="mb-3"><label class="form-label">Email</label><input class="form-control" type="email"></div><button class="btn btn-primary">Send</button></form>
+</section>`,solc:'<script>\n// ScrollSpy on the whole page, linked to the navbar links\nnew bootstrap.ScrollSpy(document.body, { target: "#nav", rootMargin: "0px 0px -40%" });\n<\/script>'}
+];
+const PRESETS={'container':'<div class="container">\n  \n</div>','row g-4':'<div class="row g-4">\n  \n</div>','col-12 col-md-6 col-lg-4':'<div class="col-12 col-md-6 col-lg-4">\n  \n</div>','btn btn-primary':'<button class="btn btn-primary">Button</button>','card':'<div class="card">\n  <div class="card-body">\n    <h5 class="card-title">Title</h5>\n    <p class="card-text">Text</p>\n  </div>\n</div>','form-control':'<input class="form-control" placeholder="Type here">','nav nav-tabs':'<ul class="nav nav-tabs">\n  <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#p1">One</button></li>\n  <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#p2">Two</button></li>\n</ul>\n<div class="tab-content p-3">\n  <div class="tab-pane fade show active" id="p1">One</div>\n  <div class="tab-pane fade" id="p2">Two</div>\n</div>','navbar navbar-expand-lg':'<nav class="navbar navbar-expand-lg bg-dark navbar-dark px-3">\n  <a class="navbar-brand" href="#">Brand</a>\n  <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#nv"><span class="navbar-toggler-icon"></span></button>\n  <div class="collapse navbar-collapse" id="nv"><div class="navbar-nav"><a class="nav-link" href="#">Link</a></div></div>\n</nav>'};
+const THEME_CSS=document.getElementById('theme').textContent; // reuse the same orange/black/white theme inside the preview
+let cur=0;const $=id=>document.getElementById(id);
+const htmlEl=$('html'),cssEl=$('css'),frame=$('preview');
+document.getElementById('presets').innerHTML='<span class="small me-1 align-self-center" style="color:#F3E7D3">Quick presets:</span>'+Object.keys(PRESETS).map(k=>`<button class="preset" data-k="${k}">${k}</button>`).join('');
+function render(){ // build full HTML doc for the iframe (srcdoc)
+  const c=cssEl.value, extra=/<(script|style)/i.test(c)?c:`<style>${c}</style>`;
+  frame.srcdoc=`<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><link href="${CDN_CSS}" rel="stylesheet"><style>${THEME_CSS}</style></head><body>${htmlEl.value}<script src="${CDN_JS}"><\/script>${extra}</body></html>`;
+}
+function load(code,codeC){htmlEl.value=code;cssEl.value=codeC;render();}
+function setTask(i){cur=i;$('instr').innerHTML=TASKS[i].instr;document.querySelectorAll('.ptab').forEach((b,j)=>b.classList.toggle('active',i==j));load(TASKS[i].html,TASKS[i].css);}
+let timer; // oninput on each textarea calls schedule(): waits 250ms after typing stops, then updates the preview
+function schedule(){clearTimeout(timer);timer=setTimeout(render,250);}
+$('ptabs').addEventListener('click',e=>{if(e.target.dataset.t)setTask(+e.target.dataset.t);});
+$('reset').onclick=()=>setTask(cur);
+$('solution').onclick=()=>load(TASKS[cur].sol,TASKS[cur].solc);
+$('presets').addEventListener('click',e=>{const k=e.target.dataset.k;if(!k)return;
+  const s=htmlEl.selectionStart,v=htmlEl.value;htmlEl.value=v.slice(0,s)+PRESETS[k]+v.slice(htmlEl.selectionEnd);htmlEl.focus();render();});
+setTask(0);
+</script>
+</body>
+</html>
